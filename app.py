@@ -113,7 +113,7 @@ TOOLS = [
          "type": "object",
          "properties": {
              "game": {"type": "string", "enum": GAMES, "description": "要查哪一個遊戲"},
-             "query": {"type": "string", "description": "要查的規則，繁體中文，1至50字"},
+             "query": {"type": "string", "description": "一次只查一條規則（例如「炮的吃法」或「勝負條件」），不要整句照抄問題；繁體中文，1至50字"},
          },
          "required": ["game", "query"],
          "additionalProperties": False,
@@ -189,7 +189,7 @@ def stop_reason(used, tool_name, is_repeat):
 
 INSTRUCTIONS = """你是桌遊規則裁判助理，用繁體中文回答。只處理黑白棋、五子棋、象棋暗棋。
 規則只能用search_rules查；查到的段落有代號r1、r2…。第一次沒查到可以換字句再查；不必用滿次數。
-一個問題牽涉兩條規則時（例如能不能吃子、吃完之後誰贏），要分開查兩次。查到的段落提到「另見」某條規則且和問題有關時，再查那一條。
+一個問題牽涉兩條規則時（例如能不能吃子、吃完之後誰贏），一定要呼叫search_rules兩次，每次的query只寫其中一件事，兩邊的依據都查到、都引用後才回答。查到的段落提到「另見」某條規則且和問題有關時，再查那一條。
 玩家要求裁決單時，先查規則，再用draft_ruling_card產生草稿。
 看不出是哪個遊戲，或缺少判斷需要的盤面資訊時，回insufficient，並在answer裡說明還需要什麼資訊。
 問題和這三個遊戲的規則無關，就不要用工具，直接回insufficient。
